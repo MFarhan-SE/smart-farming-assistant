@@ -1,0 +1,5 @@
+name,season,growing_days,water_need,fertilizer_need,average_yield,frost_limit_c,flood_depth_cm,spray_gap_days,cycle_months
+Wheat,Rabi,150,450,120,1200,2,,,
+Rice,Kharif,120,1200,100,1000,,10,,
+Cotton,Kharif,180,700,150,450,,,14,
+Sugarcane,Kharif,330,1800,180,25000,,,,11

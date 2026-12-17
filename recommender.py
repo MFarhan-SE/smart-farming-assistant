@@ -1,16 +1,23 @@
-from crops import Crop,Wheat,Rice,Sugarcane
-from models import Weather
+"""Scores crops against the season and the forecast, and recommends one."""
+from crops import Crop, SEASONS, Wheat, Rice, Sugarcane, DEFAULT_CSV_PATH, load_crops_from_csv
 from exception import InvalidInputError
+from weather import Weather
+
 
 class CropRecommender:
-    def __init__(self, crops: list[Crop]):
-        self.__crops = list(crops)          # aggregation
+    def __init__(self, crops):
+        self.__crops: list[Crop] = list(crops)          # aggregation
 
     @property
     def crops(self):
         return list(self.__crops)
 
-    def score_crop(self, crop: Crop, weather: list[Weather]):
+    def load_crops_from_csv(self, path=DEFAULT_CSV_PATH):
+        """Replace the crop list with the crops of the CSV file and return it."""
+        self.__crops = load_crops_from_csv(path)
+        return list(self.__crops)
+
+    def score_crop(self, crop, weather):
         """Score 0-100 from season match, expected rain and temperature."""
         if not weather:
             return 0.0
@@ -26,8 +33,14 @@ class CropRecommender:
             score += max(30 - avg_rain * 5, 0)       # others prefer drier weather
         return max(min(score, 100.0), 0.0)
 
-    def recommend(self, season, weather: list[Weather]):
-        candidates = [c for c in self.__crops if c.season == season] or self.__crops
+    def recommend(self, season, weather):
+        """The best crop of the given season (Rabi or Kharif) for this forecast."""
+        season = str(season).strip().title()
+        if season not in SEASONS:
+            raise InvalidInputError("Season must be 'Rabi' or 'Kharif'.")
+        if not weather:
+            raise InvalidInputError("A weather forecast is needed to recommend a crop.")
+        candidates = [c for c in self.__crops if c.season == season]
         if not candidates:
-            raise InvalidInputError("No crops available to recommend.")
+            raise InvalidInputError(f"No {season} crops available to recommend.")
         return max(candidates, key=lambda c: self.score_crop(c, weather))
