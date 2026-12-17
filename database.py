@@ -13,6 +13,7 @@ one table with an ``expense_type`` column (seed / labour / water), so that
 """
 from contextlib import contextmanager
 import datetime as dt
+from pathlib import Path
 import sqlite3
 
 from crops import Crop, Wheat, Rice, Cotton, Sugarcane, crop_from_row, create_crop
@@ -23,6 +24,7 @@ from field import Field
 from harvest import HarvestRecord
 from models import Farmer
 
+DEFAULT_DB_PATH = Path(__file__).resolve().parent / "smart_farming.db"
 CROP_COLUMNS = ("name", "season", "growing_days", "water_need", "fertilizer_need",
                 "average_yield", "frost_limit_c", "flood_depth_cm",
                 "spray_gap_days", "cycle_months")
@@ -156,12 +158,6 @@ class DatabaseManager:
     @property
     def db_path(self):
         return self.__db_path
-
-    def __enter__(self):
-        return self
-
-    def __exit__(self, *exc_info):
-        self.close()
 
     @contextmanager
     def __transaction(self, action):

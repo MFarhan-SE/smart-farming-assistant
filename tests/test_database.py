@@ -122,9 +122,3 @@ def test_cannot_open_database_in_missing_folder(tmp_path):
     with pytest.raises(DatabaseError):
         DatabaseManager(tmp_path / "no_such_folder" / "x.db")
 
-
-def test_context_manager_closes(tmp_path):
-    with DatabaseManager(tmp_path / "ctx.db") as database:
-        assert database.db_path.endswith("ctx.db")
-    with pytest.raises(DatabaseError):               # the connection is closed now
-        database.farmer_exists(1)

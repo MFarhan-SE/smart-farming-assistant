@@ -189,13 +189,13 @@ class Menu:
     # ---- weather ---------------------------------------------------------------
     def __first_field(self):
         fields = self.__farmer.fields
-        located = [f for f in fields if f.has_location]
+        located = [f for f in fields if f.latitude is not None]
         return (located or fields or [None])[0]
 
     @staticmethod
     def __get_forecast(field=None):
         lat, lon = ((field.latitude, field.longitude)
-                    if field is not None and field.has_location else DEFAULT_LOCATION)
+                    if field is not None and field.latitude is not None else DEFAULT_LOCATION)
         try:
             return Weather.fetch_forecast(lat, lon)
         except WeatherAPIError as err:

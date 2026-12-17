@@ -17,7 +17,8 @@ Python 3, SQLite, Open-Meteo API, Git/GitHub
 
 ```
 pip install -r requirements.txt
-python main.py          # console menu
+python seed_data.py     # optional: make 3 sample farmers (proposal: sample data for testing)
+python main.py          # console menu (farmer 1); "python main.py 2" opens farmer 2
 python -m pytest        # run all tests
 ```
 
@@ -38,6 +39,7 @@ not reachable, the program falls back to `data/sample_weather.csv`.
 | `recommender.py`, `report.py` | CropRecommender, Report |
 | `database.py` | DatabaseManager (SQLite) |
 | `menu.py`, `main.py` | Menu, program entry point |
+| `seed_data.py` | sample farmers, fields, expenses and harvests for testing |
 | `exception.py` | FarmError, InvalidInputError, WeatherAPIError, DatabaseError |
 | `data/crops.csv` | Crop requirements (water, fertilizer, yield, season ...) |
 

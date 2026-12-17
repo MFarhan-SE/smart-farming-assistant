@@ -10,7 +10,7 @@ from models import AgriExpert, Farmer, Person
 def test_field_basics():
     field = Field(3, "5.5", " clay ")
     assert (field.field_id, field.area, field.soil_type) == (3, 5.5, "clay")
-    assert not field.has_location and field.latitude is None
+    assert field.latitude is None and field.longitude is None
 
 
 @pytest.mark.parametrize("area", [0, -2, "big", None])
@@ -22,7 +22,7 @@ def test_field_area_is_validated(area):
 def test_field_location():
     field = Field(1, 1, "loam")
     field.set_location("31.5", 74.3)
-    assert (field.latitude, field.longitude, field.has_location) == (31.5, 74.3, True)
+    assert (field.latitude, field.longitude) == (31.5, 74.3)
     for bad in [(95, 10), (10, 200), ("a", 1)]:
         with pytest.raises(InvalidInputError):
             field.set_location(*bad)

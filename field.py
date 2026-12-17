@@ -57,10 +57,6 @@ class Field:
     def longitude(self):
         return self.__longitude
 
-    @property
-    def has_location(self):
-        return self.__latitude is not None and self.__longitude is not None
-
     def set_location(self, latitude, longitude):
         try:
             lat, lon = float(latitude), float(longitude)

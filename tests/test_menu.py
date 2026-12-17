@@ -83,3 +83,22 @@ def test_recommend_and_expert(monkeypatch, capsys, db):
     run_menu(monkeypatch, db, farmer, ["8", "Rabi", "10", "Rabi", "0", "n"])
     out = capsys.readouterr().out
     assert "Recommended crop: Wheat" in out and "advises growing Wheat" in out
+
+
+def test_main_starts_a_new_farmer_and_loads_him_next_time(monkeypatch, capsys, tmp_path):
+    import main
+    monkeypatch.setattr(main, "DEFAULT_DB_PATH", tmp_path / "main.db")
+    replies = iter(["Ali Khan", "bad phone", "0300-1234567",   # second try works
+                    "1", "3", "loam", "", "11", "0", "n"])
+    monkeypatch.setattr("builtins.input", lambda prompt="": next(replies))
+    main.main([])
+    assert "Phone must contain only digits" in capsys.readouterr().out
+    replies = iter(["0", "n"])                    # second start: no questions, farmer is loaded
+    main.main([])
+    assert "Goodbye!" in capsys.readouterr().out
+
+
+def test_main_rejects_a_bad_farmer_number(capsys):
+    import main
+    main.main(["abc"])
+    assert "must be a whole number" in capsys.readouterr().out
