@@ -1,3 +1,5 @@
 requests
 matplotlib
+pandas
+streamlit>=1.50
 pytest
