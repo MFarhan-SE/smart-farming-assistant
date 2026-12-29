@@ -18,7 +18,7 @@ Python 3, SQLite, Streamlit (web interface), Open-Meteo API, Git/GitHub
 ```
 pip install -r requirements.txt
 python seed_data.py     # optional: make 3 sample farmers (proposal: sample data for testing)
-streamlit run app.py    # web interface (opens in the browser)
+python -m streamlit run app.py    # web interface (opens in the browser)
 python main.py          # console menu (farmer 1); "python main.py 2" opens farmer 2
 python -m pytest        # run all tests
 ```
